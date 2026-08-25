@@ -1,86 +1,86 @@
 # ViemKit
 
-VS Code расширение со сниппетами и командами для быстрой работы с [viem](https://viem.sh) — TypeScript-интерфейсом для Ethereum и других EVM-совместимых сетей.
+A VS Code extension with snippets and commands for building quickly with [viem](https://viem.sh) — the TypeScript interface for Ethereum and other EVM-compatible chains.
 
-## Возможности
+## Features
 
-**Сниппеты** (работают в `.ts`, `.tsx`, `.js` — начните печатать префикс и нажмите Tab):
+**Snippets** (work in `.ts`, `.tsx`, `.js` — type the prefix and press Tab):
 
-| Префикс | Что вставляет |
+| Prefix | Inserts |
 |---|---|
 | `viem-public-client` | `createPublicClient` |
-| `viem-wallet-client-pk` | `createWalletClient` с приватным ключом |
-| `viem-wallet-client-browser` | `createWalletClient` через `window.ethereum` |
-| `viem-test-client` | `createTestClient` для Anvil/Hardhat |
+| `viem-wallet-client-pk` | `createWalletClient` with a private key |
+| `viem-wallet-client-browser` | `createWalletClient` via `window.ethereum` |
+| `viem-test-client` | `createTestClient` for Anvil/Hardhat |
 | `viem-read-contract` | `readContract` |
 | `viem-write-contract` | `simulateContract` + `writeContract` |
-| `viem-get-contract` | Типизированный `getContract` инстанс |
+| `viem-get-contract` | A typed `getContract` instance |
 | `viem-watch-event` | `watchContractEvent` |
 | `viem-deploy-contract` | `deployContract` |
 | `viem-send-tx` | `sendTransaction` |
 | `viem-multicall` | `multicall` |
 | `viem-get-balance` | `getBalance` |
-| `viem-define-chain` | Кастомная сеть через `defineChain` |
+| `viem-define-chain` | A custom chain via `defineChain` |
 | `viem-units` | `parseEther` / `formatEther` / `parseUnits` / `formatUnits` |
 | `viem-wait-receipt` | `waitForTransactionReceipt` |
 | `viem-sign-message` | `signMessage` |
 | `viem-verify-message` | `verifyMessage` |
 
-**Команды** (`Ctrl/Cmd+Shift+P` → «ViemKit: ...»):
+**Commands** (`Ctrl/Cmd+Shift+P` → "ViemKit: ..."):
 
 - ViemKit: Insert Public Client / Wallet Client / Test Client
 - ViemKit: Insert readContract / writeContract / watchContractEvent Call
 - ViemKit: Insert Custom Chain (defineChain)
 - ViemKit: Insert deployContract / multicall
-- ViemKit: Install viem in current workspace — выполняет `npm install viem` во встроенном терминале
-- ViemKit: Open viem Documentation — открывает [viem.sh](https://viem.sh)
+- ViemKit: Install viem in current workspace — runs `npm install viem` in the integrated terminal
+- ViemKit: Open viem Documentation — opens [viem.sh](https://viem.sh)
 
-Команды используют настройки `viemkit.defaultChain` и `viemkit.defaultRpcUrl`, чтобы подставлять вашу сеть/RPC по умолчанию.
+Commands use the `viemkit.defaultChain` and `viemkit.defaultRpcUrl` settings to fill in your chain/RPC by default.
 
-## Настройки
+## Settings
 
 ```jsonc
 {
-  // Идентификатор сети из viem/chains, например mainnet, sepolia, base, polygon
+  // Chain identifier from viem/chains, e.g. mainnet, sepolia, base, polygon
   "viemkit.defaultChain": "mainnet",
-  // Опциональный RPC URL для http() транспорта
+  // Optional RPC URL used by the http() transport
   "viemkit.defaultRpcUrl": ""
 }
 ```
 
-## Установка из .vsix
+## Install from .vsix
 
-1. Откройте VS Code → вкладка Extensions (`Ctrl/Cmd+Shift+X`)
-2. Меню «...» → **Install from VSIX...**
-3. Выберите файл `viemkit-0.1.0.vsix`
+1. Open VS Code → the Extensions tab (`Ctrl/Cmd+Shift+X`)
+2. "..." menu → **Install from VSIX...**
+3. Select the `viemkit-0.1.0.vsix` file
 
-Либо из терминала:
+Or from the terminal:
 
 ```bash
 code --install-extension viemkit-0.1.0.vsix
 ```
 
-## Разработка
+## Development
 
 ```bash
 npm install
-npm run compile      # или npm run watch
+npm run compile      # or npm run watch
 ```
 
-Затем нажмите `F5` в VS Code, чтобы запустить Extension Development Host.
+Then press `F5` in VS Code to launch the Extension Development Host.
 
-### Сборка .vsix
+### Building the .vsix
 
 ```bash
 npx @vscode/vsce package --no-dependencies
 ```
 
-## Идея развития
+## Roadmap ideas
 
-- Автодополнение адресов/ABI из проектных файлов (Hardhat/Foundry artifacts)
-- Панель со списком последних транзакций через подключённый RPC
-- Генерация типов из ABI прямо в редакторе
+- Autocomplete for addresses/ABIs pulled from project files (Hardhat/Foundry artifacts)
+- A sidebar panel listing recent transactions from a connected RPC
+- Generating types from an ABI directly in the editor
 
-## Лицензия
+## License
 
 MIT
