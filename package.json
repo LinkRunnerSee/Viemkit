@@ -1,0 +1,151 @@
+{
+  "name": "viemkit",
+  "displayName": "ViemKit",
+  "description": "Snippets, commands and helpers for building with viem — the TypeScript interface for Ethereum.",
+  "version": "0.1.0",
+  "publisher": "LinkRunnerSee",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "viem",
+    "ethereum",
+    "web3",
+    "evm",
+    "wagmi",
+    "solidity",
+    "typescript"
+  ],
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LinkRunnerSee/viemkit.git"
+  },
+  "homepage": "https://github.com/LinkRunnerSee/viemkit#readme",
+  "bugs": {
+    "url": "https://github.com/LinkRunnerSee/viemkit/issues"
+  },
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "viemkit.insertPublicClient",
+        "title": "ViemKit: Insert Public Client",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertWalletClient",
+        "title": "ViemKit: Insert Wallet Client",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertTestClient",
+        "title": "ViemKit: Insert Test Client",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertReadContract",
+        "title": "ViemKit: Insert readContract Call",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertWriteContract",
+        "title": "ViemKit: Insert writeContract Call",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertWatchContractEvent",
+        "title": "ViemKit: Insert watchContractEvent",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertCustomChain",
+        "title": "ViemKit: Insert Custom Chain (defineChain)",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertDeployContract",
+        "title": "ViemKit: Insert deployContract",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.insertMulticall",
+        "title": "ViemKit: Insert multicall",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.installViem",
+        "title": "ViemKit: Install viem in current workspace",
+        "category": "ViemKit"
+      },
+      {
+        "command": "viemkit.openDocs",
+        "title": "ViemKit: Open viem Documentation",
+        "category": "ViemKit"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "viemkit.insertPublicClient" },
+        { "command": "viemkit.insertWalletClient" },
+        { "command": "viemkit.insertTestClient" },
+        { "command": "viemkit.insertReadContract" },
+        { "command": "viemkit.insertWriteContract" },
+        { "command": "viemkit.insertWatchContractEvent" },
+        { "command": "viemkit.insertCustomChain" },
+        { "command": "viemkit.insertDeployContract" },
+        { "command": "viemkit.insertMulticall" },
+        { "command": "viemkit.installViem" },
+        { "command": "viemkit.openDocs" }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./snippets/viem.json"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/viem.json"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/viem.json"
+      }
+    ],
+    "configuration": {
+      "title": "ViemKit",
+      "properties": {
+        "viemkit.defaultChain": {
+          "type": "string",
+          "default": "mainnet",
+          "description": "Default chain identifier (from viem/chains) used when inserting snippets, e.g. mainnet, sepolia, base, polygon."
+        },
+        "viemkit.defaultRpcUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Optional default RPC URL to use in generated http() transports. Leave empty to use viem's default public RPC."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

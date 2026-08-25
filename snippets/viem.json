@@ -1,0 +1,251 @@
+{
+  "viem: Public Client": {
+    "prefix": "viem-public-client",
+    "body": [
+      "import { createPublicClient, http } from 'viem'",
+      "import { ${2:mainnet} } from 'viem/chains'",
+      "",
+      "export const ${1:publicClient} = createPublicClient({",
+      "  chain: ${2:mainnet},",
+      "  transport: http(${3:}),",
+      "})"
+    ],
+    "description": "Create a viem Public Client (read-only chain data, eth_call, logs, etc.)"
+  },
+
+  "viem: Wallet Client (private key)": {
+    "prefix": "viem-wallet-client-pk",
+    "body": [
+      "import { createWalletClient, http } from 'viem'",
+      "import { privateKeyToAccount } from 'viem/accounts'",
+      "import { ${2:mainnet} } from 'viem/chains'",
+      "",
+      "const account = privateKeyToAccount('${3:0xYOUR_PRIVATE_KEY}')",
+      "",
+      "export const ${1:walletClient} = createWalletClient({",
+      "  account,",
+      "  chain: ${2:mainnet},",
+      "  transport: http(${4:}),",
+      "})"
+    ],
+    "description": "Create a viem Wallet Client backed by a local private key account"
+  },
+
+  "viem: Wallet Client (browser/injected)": {
+    "prefix": "viem-wallet-client-browser",
+    "body": [
+      "import { createWalletClient, custom } from 'viem'",
+      "import { ${2:mainnet} } from 'viem/chains'",
+      "",
+      "export const ${1:walletClient} = createWalletClient({",
+      "  chain: ${2:mainnet},",
+      "  transport: custom(window.ethereum!),",
+      "})",
+      "",
+      "const [address] = await ${1:walletClient}.getAddresses()"
+    ],
+    "description": "Create a viem Wallet Client using an injected browser provider (e.g. MetaMask)"
+  },
+
+  "viem: Test Client (Anvil/Hardhat)": {
+    "prefix": "viem-test-client",
+    "body": [
+      "import { createTestClient, http, publicActions, walletActions } from 'viem'",
+      "import { ${2:foundry} } from 'viem/chains'",
+      "",
+      "export const ${1:testClient} = createTestClient({",
+      "  chain: ${2:foundry},",
+      "  mode: '${3:anvil}',",
+      "  transport: http('${4:http://127.0.0.1:8545}'),",
+      "})",
+      "  .extend(publicActions)",
+      "  .extend(walletActions)"
+    ],
+    "description": "Create a viem Test Client for local Anvil/Hardhat/Ganache nodes"
+  },
+
+  "viem: readContract": {
+    "prefix": "viem-read-contract",
+    "body": [
+      "const ${1:result} = await ${2:publicClient}.readContract({",
+      "  address: '${3:0xCONTRACT_ADDRESS}',",
+      "  abi: ${4:abi},",
+      "  functionName: '${5:balanceOf}',",
+      "  args: [${6:}],",
+      "})"
+    ],
+    "description": "Read data from a smart contract (eth_call, no gas)"
+  },
+
+  "viem: writeContract": {
+    "prefix": "viem-write-contract",
+    "body": [
+      "const { request } = await ${2:publicClient}.simulateContract({",
+      "  account,",
+      "  address: '${3:0xCONTRACT_ADDRESS}',",
+      "  abi: ${4:abi},",
+      "  functionName: '${5:mint}',",
+      "  args: [${6:}],",
+      "})",
+      "",
+      "const ${1:hash} = await ${7:walletClient}.writeContract(request)",
+      "",
+      "const receipt = await ${2:publicClient}.waitForTransactionReceipt({ hash: ${1:hash} })"
+    ],
+    "description": "Simulate then write to a smart contract, and wait for the receipt"
+  },
+
+  "viem: getContract instance": {
+    "prefix": "viem-get-contract",
+    "body": [
+      "import { getContract } from 'viem'",
+      "",
+      "const ${1:contract} = getContract({",
+      "  address: '${2:0xCONTRACT_ADDRESS}',",
+      "  abi: ${3:abi},",
+      "  client: { public: ${4:publicClient}, wallet: ${5:walletClient} },",
+      "})",
+      "",
+      "const ${6:value} = await ${1:contract}.read.${7:balanceOf}([${8:}])"
+    ],
+    "description": "Create a typed contract instance combining read/write/watch actions"
+  },
+
+  "viem: watchContractEvent": {
+    "prefix": "viem-watch-event",
+    "body": [
+      "const unwatch = ${1:publicClient}.watchContractEvent({",
+      "  address: '${2:0xCONTRACT_ADDRESS}',",
+      "  abi: ${3:abi},",
+      "  eventName: '${4:Transfer}',",
+      "  onLogs: (logs) => {",
+      "    console.log(logs)",
+      "    $0",
+      "  },",
+      "})"
+    ],
+    "description": "Subscribe to a contract event log"
+  },
+
+  "viem: deployContract": {
+    "prefix": "viem-deploy-contract",
+    "body": [
+      "const hash = await ${1:walletClient}.deployContract({",
+      "  abi: ${2:abi},",
+      "  bytecode: '${3:0xBYTECODE}',",
+      "  args: [${4:}],",
+      "})",
+      "",
+      "const receipt = await ${5:publicClient}.waitForTransactionReceipt({ hash })",
+      "const deployedAddress = receipt.contractAddress"
+    ],
+    "description": "Deploy a contract and wait for the deployment receipt"
+  },
+
+  "viem: sendTransaction": {
+    "prefix": "viem-send-tx",
+    "body": [
+      "const hash = await ${1:walletClient}.sendTransaction({",
+      "  account,",
+      "  to: '${2:0xRECIPIENT_ADDRESS}',",
+      "  value: parseEther('${3:0.01}'),",
+      "})",
+      "",
+      "const receipt = await ${4:publicClient}.waitForTransactionReceipt({ hash })"
+    ],
+    "description": "Send a native token transfer transaction"
+  },
+
+  "viem: multicall": {
+    "prefix": "viem-multicall",
+    "body": [
+      "const results = await ${1:publicClient}.multicall({",
+      "  contracts: [",
+      "    {",
+      "      address: '${2:0xCONTRACT_ADDRESS}',",
+      "      abi: ${3:abi},",
+      "      functionName: '${4:balanceOf}',",
+      "      args: [${5:}],",
+      "    },",
+      "  ],",
+      "  allowFailure: ${6:true},",
+      "})"
+    ],
+    "description": "Batch multiple contract reads into a single multicall request"
+  },
+
+  "viem: getBalance": {
+    "prefix": "viem-get-balance",
+    "body": [
+      "const balance = await ${1:publicClient}.getBalance({",
+      "  address: '${2:0xADDRESS}',",
+      "})"
+    ],
+    "description": "Get the native token balance of an address"
+  },
+
+  "viem: custom chain (defineChain)": {
+    "prefix": "viem-define-chain",
+    "body": [
+      "import { defineChain } from 'viem'",
+      "",
+      "export const ${1:myChain} = defineChain({",
+      "  id: ${2:1234},",
+      "  name: '${3:My Chain}',",
+      "  nativeCurrency: { decimals: 18, name: '${4:Ether}', symbol: '${5:ETH}' },",
+      "  rpcUrls: {",
+      "    default: { http: ['${6:https://rpc.my-chain.example}'] },",
+      "  },",
+      "  blockExplorers: {",
+      "    default: { name: '${7:Explorer}', url: '${8:https://explorer.my-chain.example}' },",
+      "  },",
+      "})"
+    ],
+    "description": "Define a custom EVM chain not included in viem/chains"
+  },
+
+  "viem: parseEther / formatEther": {
+    "prefix": "viem-units",
+    "body": [
+      "import { parseEther, formatEther, parseUnits, formatUnits } from 'viem'",
+      "",
+      "const wei = parseEther('${1:1.0}')",
+      "const ether = formatEther(${2:wei})"
+    ],
+    "description": "Import and use viem's unit conversion helpers"
+  },
+
+  "viem: waitForTransactionReceipt": {
+    "prefix": "viem-wait-receipt",
+    "body": [
+      "const receipt = await ${1:publicClient}.waitForTransactionReceipt({",
+      "  hash: '${2:0xTX_HASH}',",
+      "  confirmations: ${3:1},",
+      "})"
+    ],
+    "description": "Wait for a transaction to be mined and get its receipt"
+  },
+
+  "viem: signMessage": {
+    "prefix": "viem-sign-message",
+    "body": [
+      "const signature = await ${1:walletClient}.signMessage({",
+      "  account,",
+      "  message: '${2:Hello, viem!}',",
+      "})"
+    ],
+    "description": "Sign a plain text message with an account"
+  },
+
+  "viem: verifyMessage": {
+    "prefix": "viem-verify-message",
+    "body": [
+      "const valid = await ${1:publicClient}.verifyMessage({",
+      "  address: '${2:0xADDRESS}',",
+      "  message: '${3:Hello, viem!}',",
+      "  signature: '${4:0xSIGNATURE}',",
+      "})"
+    ],
+    "description": "Verify a signed message against an address (supports EIP-1271 smart accounts)"
+  }
+}
